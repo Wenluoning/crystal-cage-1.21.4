@@ -31,6 +31,7 @@ import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -263,8 +264,8 @@ public class CrystalCage extends Module {
             }
         }
 
-        obsidianPositions.removeIf(pos -> !this.mc.level.getBlockState(pos).canBeReplaced());
-        crystalPositions.removeIf(pos -> !this.mc.level.getBlockState(pos).canBeReplaced());
+        obsidianPositions.removeIf(pos -> !this.isFree(this.mc.level.getBlockState(pos)));
+        crystalPositions.removeIf(pos -> !this.isFree(this.mc.level.getBlockState(pos)));
         int needObsidian = obsidianPositions.size();
         int needCrystals = crystalPositions.size();
         FindItemResult obs = InvUtils.find(Items.OBSIDIAN);
@@ -364,7 +365,7 @@ public class CrystalCage extends Module {
                     ok = this.placeObsidian(task.pos());
                 }
 
-                if (!ok && task.retries() < 4) {
+                if (!ok && task.retries() < 20) {
                     retry.add(new Task(task.pos(), task.crystal(), task.retries() + 1));
                 } else {
                     this.preview.remove(task.pos());
@@ -383,8 +384,23 @@ public class CrystalCage extends Module {
         }
     }
 
+    private static boolean isFire(BlockState state) {
+        return state.is(Blocks.FIRE) || state.is(Blocks.SOUL_FIRE);
+    }
+
+    private boolean isFree(BlockState state) {
+        return state.canBeReplaced() || isFire(state);
+    }
+
     private boolean placeObsidian(BlockPos pos) {
-        if (!this.mc.level.getBlockState(pos).canBeReplaced()) {
+        BlockState state = this.mc.level.getBlockState(pos);
+
+        if (isFire(state)) {
+            BlockUtils.breakBlock(pos, this.swingHand.get());
+            return false;
+        }
+
+        if (!state.canBeReplaced()) {
             return true;
         }
 
@@ -410,7 +426,14 @@ public class CrystalCage extends Module {
             return false;
         }
 
-        if (!this.mc.level.getBlockState(pos).canBeReplaced()) {
+        BlockState state = this.mc.level.getBlockState(pos);
+
+        if (isFire(state)) {
+            BlockUtils.breakBlock(pos, this.swingHand.get());
+            return false;
+        }
+
+        if (!state.canBeReplaced()) {
             return true;
         }
 
