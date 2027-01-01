@@ -29,10 +29,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -265,8 +263,8 @@ public class CrystalCage extends Module {
             }
         }
 
-        obsidianPositions.removeIf(pos -> !this.mc.level.getBlockState(pos).isAir());
-        crystalPositions.removeIf(pos -> !this.mc.level.getBlockState(pos).isAir());
+        obsidianPositions.removeIf(pos -> !this.mc.level.getBlockState(pos).canBeReplaced());
+        crystalPositions.removeIf(pos -> !this.mc.level.getBlockState(pos).canBeReplaced());
         int needObsidian = obsidianPositions.size();
         int needCrystals = crystalPositions.size();
         FindItemResult obs = InvUtils.find(Items.OBSIDIAN);
@@ -338,7 +336,7 @@ public class CrystalCage extends Module {
                 return true;
             }
 
-            if (!this.mc.level.getBlockState(neighbor).isAir()) {
+            if (!this.mc.level.getBlockState(neighbor).canBeReplaced()) {
                 return true;
             }
         }
@@ -382,13 +380,11 @@ public class CrystalCage extends Module {
             }
 
             this.queue.addAll(0, retry);
-        } else {
-            this.queue.clear();
         }
     }
 
     private boolean placeObsidian(BlockPos pos) {
-        if (!this.mc.level.getBlockState(pos).isAir()) {
+        if (!this.mc.level.getBlockState(pos).canBeReplaced()) {
             return true;
         }
 
@@ -414,7 +410,7 @@ public class CrystalCage extends Module {
             return false;
         }
 
-        if (!this.mc.level.getBlockState(pos).isAir()) {
+        if (!this.mc.level.getBlockState(pos).canBeReplaced()) {
             return true;
         }
 
