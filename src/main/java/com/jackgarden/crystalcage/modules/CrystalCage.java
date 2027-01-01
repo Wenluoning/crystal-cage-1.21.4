@@ -37,44 +37,44 @@ import net.minecraft.world.phys.Vec3;
 
 public class CrystalCage extends Module {
     private final SettingGroup sgGeneral = this.settings.getDefaultGroup();
-    private final SettingGroup sgStructure = this.settings.createGroup("Structure");
-    private final SettingGroup sgAdvanced = this.settings.createGroup("Advanced");
-    private final SettingGroup sgRender = this.settings.createGroup("Render");
+    private final SettingGroup sgStructure = this.settings.createGroup("结构");
+    private final SettingGroup sgAdvanced = this.settings.createGroup("高级");
+    private final SettingGroup sgRender = this.settings.createGroup("渲染");
 
     private final Setting<Keybind> buildKey = this.sgGeneral.add(
         new KeybindSetting.Builder()
-            .name("build-key")
-            .description("Press to build the obsidian cage and place end crystals around it.")
+            .name("建造按键")
+            .description("按下后开始建造黑曜石笼子并放置末影水晶。")
             .defaultValue(Keybind.fromKey(71))
             .action(this::build)
             .build()
     );
     private final Setting<Keybind> clearKey = this.sgGeneral.add(
         new KeybindSetting.Builder()
-            .name("clear-key")
-            .description("Press to break the crystals and obsidian from the last build.")
+            .name("清除按键")
+            .description("按下后拆除上一次建造的水晶和黑曜石。")
             .defaultValue(Keybind.fromKey(88))
             .action(this::clear)
             .build()
     );
     private final Setting<Boolean> autoClear = this.sgGeneral.add(
         new BoolSetting.Builder()
-            .name("auto-clear")
-            .description("Clear the previous structure before building a new one.")
+            .name("自动清除")
+            .description("建造新结构前先清除上一次的结构。")
             .defaultValue(true)
             .build()
     );
     private final Setting<Boolean> onlyInAir = this.sgGeneral.add(
         new BoolSetting.Builder()
-            .name("only-in-air")
-            .description("Only trigger when you are not standing on the ground.")
+            .name("仅空中触发")
+            .description("只有你不站在地面时才触发。")
             .defaultValue(false)
             .build()
     );
     private final Setting<Integer> radius = this.sgStructure.add(
         new IntSetting.Builder()
-            .name("radius")
-            .description("Radius of the obsidian cage (1 = 3x3, 2 = 5x5).")
+            .name("半径")
+            .description("黑曜石笼子的半径（1 = 3x3，2 = 5x5）。")
             .defaultValue(1)
             .range(1, 3)
             .sliderRange(1, 3)
@@ -82,8 +82,8 @@ public class CrystalCage extends Module {
     );
     private final Setting<Integer> height = this.sgStructure.add(
         new IntSetting.Builder()
-            .name("height")
-            .description("Wall height above your feet.")
+            .name("高度")
+            .description("脚下往上墙的高度。")
             .defaultValue(2)
             .range(1, 5)
             .sliderRange(1, 5)
@@ -91,29 +91,29 @@ public class CrystalCage extends Module {
     );
     private final Setting<Boolean> floor = this.sgStructure.add(
         new BoolSetting.Builder()
-            .name("floor")
-            .description("Place an obsidian floor beneath you so you do not fall.")
+            .name("地板")
+            .description("在脚下一层铺黑曜石地板，防止掉落。")
             .defaultValue(true)
             .build()
     );
     private final Setting<Boolean> roof = this.sgStructure.add(
         new BoolSetting.Builder()
-            .name("roof")
-            .description("Close the top of the cage.")
+            .name("顶盖")
+            .description("封住笼子顶部。")
             .defaultValue(false)
             .build()
     );
     private final Setting<CrystalLayout> crystalLayout = this.sgStructure.add(
         new EnumSetting.Builder<CrystalLayout>()
-            .name("crystal-layout")
-            .description("Where to place end crystals on the surrounding obsidian.")
+            .name("水晶布局")
+            .description("末影水晶放在周围黑曜石上的位置。")
             .defaultValue(CrystalLayout.Corners4)
             .build()
     );
     private final Setting<Integer> crystals = this.sgStructure.add(
         new IntSetting.Builder()
-            .name("max-crystals")
-            .description("Maximum number of end crystals to place in one build.")
+            .name("最大水晶数")
+            .description("一次建造最多放置的末影水晶数量。")
             .defaultValue(4)
             .range(1, 16)
             .sliderRange(1, 16)
@@ -121,8 +121,8 @@ public class CrystalCage extends Module {
     );
     private final Setting<Integer> perTick = this.sgAdvanced.add(
         new IntSetting.Builder()
-            .name("blocks-per-tick")
-            .description("How many blocks/crystals to place each tick. Higher is faster.")
+            .name("每刻方块数")
+            .description("每刻放置的方块/水晶数量，越大越快。")
             .defaultValue(4)
             .range(1, 36)
             .sliderRange(1, 36)
@@ -130,29 +130,29 @@ public class CrystalCage extends Module {
     );
     private final Setting<Boolean> rotate = this.sgAdvanced.add(
         new BoolSetting.Builder()
-            .name("rotate")
-            .description("Rotate your camera toward each placement (off = silent fast placement).")
+            .name("旋转视角")
+            .description("放置时镜头转向每个放置位置（关闭 = 静默快速放置）。")
             .defaultValue(false)
             .build()
     );
     private final Setting<Boolean> swingHand = this.sgAdvanced.add(
         new BoolSetting.Builder()
-            .name("swing-hand")
-            .description("Swing your hand visually when placing.")
+            .name("挥手")
+            .description("放置时挥动手臂。")
             .defaultValue(true)
             .build()
     );
     private final Setting<Boolean> showPreview = this.sgRender.add(
         new BoolSetting.Builder()
-            .name("show-preview")
-            .description("Highlight the cage and crystal positions before building.")
+            .name("显示预览")
+            .description("建造前高亮显示笼子和水晶位置。")
             .defaultValue(true)
             .build()
     );
     private final Setting<SettingColor> cageColor = this.sgRender.add(
         new ColorSetting.Builder()
-            .name("cage-color")
-            .description("Preview color for obsidian.")
+            .name("笼子颜色")
+            .description("黑曜石预览颜色。")
             .defaultValue(new SettingColor(120, 60, 220, 90))
             .build()
     );
@@ -163,7 +163,7 @@ public class CrystalCage extends Module {
     private final List<BlockPos> preview = new ArrayList<>();
 
     public CrystalCage() {
-        super(CrystalCageAddon.CATEGORY, "crystal-cage", "One-click airborne obsidian cage with end crystals placed around it.");
+        super(CrystalCageAddon.CATEGORY, "crystal-cage", "一键在空中搭建黑曜石笼子并在周围放置末影水晶。");
     }
 
     @Override
@@ -180,7 +180,7 @@ public class CrystalCage extends Module {
         }
 
         if (this.onlyInAir.get() && this.mc.player.onGround()) {
-            this.warning("You must be in the air to build.");
+            this.warning("你必须在空中才能建造。");
             return;
         }
 
@@ -271,9 +271,9 @@ public class CrystalCage extends Module {
         FindItemResult cry = InvUtils.find(Items.END_CRYSTAL);
 
         if (obs.count() < needObsidian) {
-            this.error("Not enough obsidian: need %d, have %d.", needObsidian, obs.count());
+            this.error("黑曜石不够：需要 %d 个，只有 %d 个。", needObsidian, obs.count());
         } else if (cry.count() < needCrystals) {
-            this.error("Not enough end crystals: need %d, have %d.", needCrystals, cry.count());
+            this.error("末影水晶不够：需要 %d 个，只有 %d 个。", needCrystals, cry.count());
         } else {
             if (this.autoClear.get() && (!this.placedObsidian.isEmpty() || !this.crystalBases.isEmpty())) {
                 this.clear();
@@ -324,7 +324,7 @@ public class CrystalCage extends Module {
             this.crystalBases.addAll(crystalPositions);
             this.preview.addAll(sortedObsidian);
             this.preview.addAll(crystalPositions);
-            this.info("Building cage: %d obsidian, %d crystals.", needObsidian, needCrystals);
+            this.info("开始建造：%d 个黑曜石，%d 个水晶。", needObsidian, needCrystals);
         }
     }
 
@@ -474,7 +474,7 @@ public class CrystalCage extends Module {
 
             this.placedObsidian.clear();
             this.crystalBases.clear();
-            this.info("Cleared previous structure.");
+            this.info("已清除上一次的结构。");
         }
     }
 
@@ -494,7 +494,17 @@ public class CrystalCage extends Module {
         Corners4,
         Ring8,
         Top4,
-        None
+        None;
+
+        @Override
+        public String toString() {
+            return switch (this) {
+                case Corners4 -> "四角(4个)";
+                case Ring8 -> "外圈(8个)";
+                case Top4 -> "顶部四角(4个)";
+                case None -> "不放水晶";
+            };
+        }
     }
 
     private record Task(BlockPos pos, boolean crystal, int retries) {
