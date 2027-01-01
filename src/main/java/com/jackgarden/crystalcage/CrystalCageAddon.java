@@ -10,7 +10,7 @@ import org.slf4j.Logger;
 
 public class CrystalCageAddon extends MeteorAddon {
     public static final Logger LOG = LogUtils.getLogger();
-    public static final Category CATEGORY = new Category("Crystal Cage");
+    public static final Category CATEGORY = new Category("水晶笼");
 
     @Override
     public void onInitialize() {
